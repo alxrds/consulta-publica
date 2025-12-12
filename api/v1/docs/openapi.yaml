@@ -1,0 +1,74 @@
+openapi: 3.0.3
+info:
+  title: API de consulta interna usando DataJud
+  version: "1.0.0"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+paths:
+  /consulta-publica/api/v1/auth/login:
+    post:
+      summary: Login para obter token JWT
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user:
+                  type: string
+                  example: admin
+                pass:
+                  type: string
+                  example: "123456"
+      responses:
+        "200":
+          description: Token gerado com sucesso
+        "401":
+          description: Credenciais inválidas
+  /consulta-publica/api/v1/processos/endpoint:
+    get:
+      summary: Retorna o endpoint DataJud (_search) para um número CNJ
+      tags: [Processos]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: numero
+          schema:
+            type: string
+          required: true
+          description: Número do processo no padrão CNJ
+      responses:
+        "200":
+          description: Endpoint retornado
+        "400":
+          description: Erro de validação
+        "401":
+          description: Não autorizado
+  /consulta-publica/api/v1/processos/consultar:
+    get:
+      summary: Consulta processo no DataJud pelo número CNJ
+      tags: [Processos]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: numero
+          schema:
+            type: string
+          required: true
+      responses:
+        "200":
+          description: Dados retornados do DataJud
+        "400":
+          description: Erro de validação
+        "401":
+          description: Não autorizado
+        "502":
+          description: Erro ao consultar o DataJud

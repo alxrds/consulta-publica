@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Define a base para o diretório /consulta-publica/api
+RewriteBase /consulta-publica/api/v1/
+
+# Se não existir arquivo ou pasta, redireciona para /public/index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ public/index.php [QSA,L]
